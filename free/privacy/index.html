@@ -34,7 +34,7 @@
         <dl>
           <div><dt>適用 App</dt><dd>家伴窗</dd></div>
           <div><dt>提供者／開發者</dt><dd>EB工作室</dd></div>
-          <div><dt>更新日</dt><dd><time datetime="2026-12-16">2026 年 12 月 16 日</time></dd></div>
+          <div><dt>更新日</dt><dd><time datetime="2026-12-26">2026 年 12 月 26 日</time></dd></div>
           <div><dt>生效日</dt><dd><time datetime="2026-10-10">2026 年 10 月 10 日</time></dd></div>
         </dl>
       </div>
@@ -199,7 +199,7 @@
               <li><strong>部署與連線服務提供者：</strong>主機、網路代理，以及依部署設定使用的 STUN 或 TURN 服務，可能處理網路位址、連線及運作紀錄；TURN 如有使用，會中繼 WebRTC 加密的即時封包。</li>
               <li><strong>OpenAI：</strong>於使用者另行同意並使用 AI 回看或看門狗時，處理本次送出的無聲影格。AI 回看可回傳影格序號及動作摘要，看門狗可回傳門口位置或通過事件結果。OpenAI 說明 API 資料預設不會用於模型訓練。留存方式請見第 7 節及 <a href="https://developers.openai.com/api/docs/guides/your-data">OpenAI API 資料控制說明</a>。</li>
               <li><strong>Firebase Cloud Messaging：</strong>家屬啟用看門狗推播時，處理安裝識別碼、通知註冊代碼及事件識別資料，用於投遞提醒。照片透過已授權的加密裝置連線取用。</li>
-              <li><strong>Google：</strong>Google Play 負責付款、退款及驗證購買資格。Google Cloud Firestore 代表 EB工作室保存雜湊形式的買斷分析額度紀錄，以及看門狗的通知綁定、事件資料和用量紀錄。使用 Google 掃描器的流程，由 Google Play services／code scanner 處理掃碼及相關診斷、使用資訊。Google Mobile Ads／AdMob 處理廣告請求與 SDK 資料。UMP 處理隱私選擇及訊息所需資料。Gmail 處理您寄送客服的郵件。相關第三方處理受其適用條款及隱私政策規範。</li>
+              <li><strong>Google：</strong>Google Play 負責付款、退款及驗證購買資格。Google Cloud Firestore 代表 EB工作室保存雜湊形式的買斷分析額度及購買資格撤銷紀錄。看門狗的通知綁定、事件資料和用量紀錄改由 EB工作室自行管理的主機與備援主機資料庫保存；遷移前的 Firestore 看門狗紀錄可能仍依原適用的保存期限留存。使用 Google 掃描器的流程，由 Google Play services／code scanner 處理掃碼及相關診斷、使用資訊。Google Mobile Ads／AdMob 處理廣告請求與 SDK 資料。UMP 處理隱私選擇及訊息所需資料。Gmail 處理您寄送客服的郵件。相關第三方處理受其適用條款及隱私政策規範。</li>
             </ul>
             <p>我們使用上述資料來提供您選擇的功能、確認配對與存取、維持連線及服務安全、處理撤銷並回覆請求。廣告資料用於提供、衡量及改善廣告服務，並用於分析及防止詐欺；UMP 資料用於管理適用的隱私選擇與廣告請求條件。</p>
             <p>您可參閱 <a href="https://developers.google.com/ml-kit/vision/barcode-scanning/code-scanner">Google code scanner 說明</a>、<a href="https://developers.google.com/ml-kit/android-data-disclosure">ML Kit Android 資料揭露</a>、<a href="https://developers.google.com/ml-kit/terms">ML Kit 條款與隱私說明</a>與 <a href="https://policies.google.com/privacy?hl=zh-TW">Google 隱私權政策</a>。</p>
@@ -242,7 +242,7 @@
                   <tr><th scope="row">即時影音</th><td>免費版不保存連續錄影或錄音。停止分享或結束對講會停止該次傳送，其他系統的日誌依各自規則處理。</td></tr>
                   <tr><th scope="row">鏡頭端回看影格</th><td>一般本機及家屬直連回看最多使用最近兩小時、60 張影格。新版符合第 4 節條件的免費 AI 回看影格最多保存八小時、240 張，付費延長保存影格最多十二小時、360 張，依版本、鏡頭端同意及實際取樣而定。較早版本及原已同意較短期限的影格，沿用原適用保存範圍。超出適用期限的影格不再提供回看，會在後續取樣、開啟鏡頭端或讀取回看時整理。您可在鏡頭端手動清除已保存的影格。</td></tr>
                   <tr><th scope="row">AI 回看影格、摘要及獎勵驗證</th><td>EB工作室的 AI 服務在記憶體中處理本次影格及回傳摘要。服務保存一次性代碼的驗證與使用紀錄以防重複兌換及管理配額。OpenAI 可能為濫用監控保留提交的資料最多 30 天，法令或安全保護需要時可能延長。影像也適用其安全審查留存規則。停止分享或刪除鏡頭端的影格，不會刪除已由 OpenAI 收到的資料。</td></tr>
-                  <tr><th scope="row">看門狗事件照片與通知資料</th><td>EB工作室的分析服務在記憶體中處理上傳影格。OpenAI 的影格保留條件同上。事件照片加密留在鏡頭端，可讀取最多 24 小時，逾期後於整理時移除。事件時間、方向及識別資料可讀取最多 7 天。通知啟用期間保留註冊代碼與家屬裝置識別，每次驗證可續期。停用或到期後，服務會停止使用該通知綁定。雲端紀錄的到期時間和實際移除時間可能不同。</td></tr>
+                  <tr><th scope="row">看門狗事件照片與通知資料</th><td>EB工作室的分析服務在記憶體中處理上傳影格。OpenAI 的影格保留條件同上。事件照片加密留在鏡頭端，可讀取最多 24 小時，逾期後於整理時移除。事件時間、方向及識別資料可讀取最多 7 天。通知啟用期間保留註冊代碼與家屬裝置識別，每次驗證可續期。停用或到期後，服務會停止使用該通知綁定。服務端紀錄（包括遷移前的雲端紀錄）的到期時間與實際整理移除時間可能不同。</td></tr>
                   <tr><th scope="row">買斷驗證、短效回看資格及分析額度</th><td>裝置加密保留經驗證的憑證，清除 App 資料或解除安裝後可用原購買帳號重新驗證。服務端的短效回看資格到期後無法使用，會在後續核發資格時整理。每月額度重置時，已保存的購買雜湊、次數與必要分析預留紀錄可能仍留存以管理額度及防止重複使用。可依第 9 節申請處理 EB工作室可控制的紀錄。Google Play 的付款與交易紀錄依 Google 的政策及流程辦理。</td></tr>
                   <tr><th scope="row">短碼加入申請與加密配對回覆</th><td>沿原邀請期限，最長 10 分鐘，到期不再允許取用或加入。過期申請與加密回覆在服務後續處理請求時整理；不是到期瞬間物理擦除，也不承諾主機、備份或其他提供者的紀錄同時刪除。公開身分與手機型號是申請核對資料，不是觀看權限；此短碼流程不保存影音。</td></tr>
                   <tr><th scope="row">本機自動分享選擇與恢復請求</th><td>選項保留供後續符合條件的入口使用；手動停止或「這次不要恢復」取消當次請求但保留選項。取消或變更選項、用途或原配對改變會影響綁定與當次請求；這些操作不等同刪除整份設定。Android 清除 App 資料或解除安裝可移除該 App 的本機儲存，不刪除其他裝置、信令節點或第三方紀錄。</td></tr>
